@@ -26,7 +26,9 @@ async function readPage(path) {
 async function loadItemPage(id) {
   id = String(id);
   if (chrome.permissions && !await chrome.permissions.contains({ origins: ['https://www.rolimons.com/*'] })) {
-    throw new Error("Chrome has not granted rolimons.com access.");
+    const error = new Error('Chrome has not granted rolimons.com access. Click the Trade Assistant extension icon, then “Allow Rolimon’s and Roblox access”. Refresh the Roblox tab after allowing it.');
+    error.code = 'ROLIMONS_ACCESS_REQUIRED';
+    throw error;
   }
   const known = bundlePages.get(id);
   let page = known ? await readPage(`bundle/${known}`).catch(() => null) : null;
@@ -61,7 +63,12 @@ function getInsight(id) {
     return result;
   })();
   insights.set(id, { promise, expires: Date.now() + 10 * 60 * 1000 });
-  promise.catch(() => { if (insights.get(id)?.promise === promise) insights.get(id).expires = Date.now() + RETRY_MS; });
+  promise.catch(error => {
+    if (insights.get(id)?.promise !== promise) return;
+    // A permission grant should take effect on the next hover immediately.
+    if (error.code === 'ROLIMONS_ACCESS_REQUIRED') insights.delete(id);
+    else insights.get(id).expires = Date.now() + RETRY_MS;
+  });
   if (insights.size > 60) insights.delete(insights.keys().next().value);
   return promise;
 }

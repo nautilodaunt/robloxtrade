@@ -292,6 +292,13 @@ const AdFinder = (() => {
     if (nextFilters !== undefined) {
       state.filters = validateFilters(nextFilters);
     }
+    // Host permissions can be withheld even when declared in the manifest.
+    // Check before fetching so blocked profiles do not look like zero matches.
+    if (!await chrome.permissions.contains({ origins: [
+      'https://api.rolimons.com/*', 'https://www.rolimons.com/*'
+    ] })) {
+      throw new Error('Chrome has not granted Rolimon’s access. Open the extension popup and click “Allow Rolimon’s and Roblox access”, then scan again.');
+    }
     const filters = state.filters;
     const terms = parseQueryTerms(filters.itemQuery);
     const [catalog, rows] = await Promise.all([loadCatalog(), fetchRecentAds()]);

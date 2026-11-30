@@ -15,6 +15,7 @@ function setup() {
   const store = {};
   const calls = [];
   const state = {
+    hasAccess: true,
     catalog: {
       10159600649: ['8-Bit Royal Crown', '8BRC', 35859, 38000, 38000, 4, 2, -1, -1, -1],
       494291269: ['Super Super Happy Face', 'SSHF', 84908, 90000, 90000, 3, 0, -1, -1, -1],
@@ -61,6 +62,7 @@ function setup() {
       throw new Error(`Unexpected URL: ${url}`);
     },
     chrome: {
+      permissions: { contains: async ({ origins }) => !origins.includes('https://www.rolimons.com/*') || state.hasAccess },
       storage: {
         local: {
           get: async key => ({ [key]: structuredClone(store[key]) }),
@@ -129,6 +131,19 @@ test('finds Amazing demand items in value range, filters by low trade ad count, 
     filters: { minValue: 20000, maxValue: 100000, maxTradeAds: 50, minDemand: 4, itemQuery: '' }
   });
   assert.equal(app.calls.filter(c => c.url.includes('/player/')).length, 2);
+});
+
+test('missing profile host access stops scans before fetching and allows retry after granting', async () => {
+  const app = setup();
+  app.state.hasAccess = false;
+  const denied = await app.command('FINDER_SCAN');
+  assert.equal(denied.ok, false);
+  assert.match(denied.error, /Allow Rolimon’s and Roblox access/);
+  assert.equal(app.calls.length, 0);
+  app.state.hasAccess = true;
+  const retry = await app.command('FINDER_SCAN');
+  assert.equal(retry.ok, true);
+  assert.ok(retry.state.matches.length > 0);
 });
 
 test('supports High+ demand or explicit item queries (SSHF, 8BRC) and sorts lowest trade count first', async () => {

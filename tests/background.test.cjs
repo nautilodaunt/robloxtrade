@@ -70,6 +70,29 @@ test('cooldown retains the original error and expires despite repeated checks', 
   assert.equal(requests, 3);
 });
 
+test('item history explains how to grant access and retries immediately after granting', async () => {
+  let handler, granted = false, requests = 0;
+  const context = vm.createContext({
+    AbortSignal,
+    ItemInsights: { parseItemPage: () => ({ details: {} }) },
+    fetch: async () => { requests++; return { ok: true, text: async () => '' }; },
+    chrome: {
+      permissions: { contains: async () => granted },
+      runtime: { id: 'test', onMessage: { addListener: fn => { handler = fn; } } }
+    },
+    importScripts() {}
+  });
+  vm.runInContext(fs.readFileSync('src/background.js', 'utf8'), context);
+  const ask = () => new Promise(resolve => handler({ type: 'GET_ITEM_INSIGHT', itemId: '123' }, { id: 'test' }, resolve));
+  const denied = await ask();
+  assert.equal(denied.ok, false);
+  assert.match(denied.error, /Allow Rolimon’s and Roblox access/);
+  assert.equal(requests, 0);
+  granted = true;
+  assert.equal((await ask()).ok, true);
+  assert.equal(requests, 1);
+});
+
 test('trade data requests come only from Roblox top frames with numeric IDs', async () => {
   let handler;
   const fetched = [];
