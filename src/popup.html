@@ -2,135 +2,17 @@
 <html lang="en">
 <head><meta charset="utf-8"><title>Trade Assistant status</title>
 <style>
-body{font:14px system-ui,sans-serif;width:410px;padding:16px;margin:0;color:#202124}
+body{font:14px system-ui,sans-serif;width:360px;padding:16px;margin:0;color:#202124}
 h1{font-size:18px;margin:0 0 12px}
 p{line-height:1.5}
 button{padding:8px 12px;cursor:pointer}
 #details{white-space:pre-wrap;font-size:12px}
-fieldset{margin-top:18px;border:1px solid #ccc;border-radius:8px;padding:12px}
-label{display:block;margin:10px 0 4px}
-input,select{box-sizing:border-box;width:100%;padding:7px}
-#mass-offer{height:125px}
-.tags{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:6px}
-.tags label{display:inline-flex;align-items:center;gap:4px;margin:2px 0}
-.tags input{width:auto}
-#mass-status{white-space:pre-wrap;font-size:12px;font-weight:600}
 small{display:block;color:#555;line-height:1.5}
-.actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-#ad-status,#finder-status{white-space:pre-wrap;font-size:12px}
-button:disabled{cursor:wait}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#finder-results{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;margin-top:8px}
-.finder-card{border:1px solid #d0d7de;border-radius:7px;padding:9px;background:#f8fafc;font-size:12px;line-height:1.45}
-.finder-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.finder-badge{background:#0969da;color:#fff;font-weight:600;padding:1px 7px;border-radius:999px;font-size:11px}
-.finder-age{margin-left:auto;color:#57606a;font-size:11px}
-.finder-highlight{color:#0a53be;font-weight:600;margin-bottom:3px}
-.finder-side{color:#333}
-.finder-links{display:flex;gap:12px;margin-top:6px}
-.finder-links a{color:#0969da;text-decoration:none;font-weight:500}
-.finder-links a:hover{text-decoration:underline}
 </style></head>
 <body><h1>Trade Assistant <span id="version"></span></h1>
 <p id="api">Checking Rolimon's API…</p><p id="page">Checking Roblox trade page…</p>
 <button id="grant" hidden>Allow Rolimon’s and Roblox access</button>
 <p id="access-status" role="status" hidden></p>
 <button id="retry">Check again</button><p><a href="https://api.rolimons.com/items/v2/itemdetails" target="_blank" rel="noopener">Open API connection test</a></p><p id="details"></p>
-<fieldset><legend>Rolimon’s auto trade ads</legend>
-<p>Choose your items on Rolimon’s, then click <strong>Auto post this ad</strong> in the panel at the bottom right.</p>
-<p><a href="https://www.rolimons.com/tradeadcreate" target="_blank" rel="noopener">Open Rolimon’s ad creator →</a></p>
-<p id="ad-status" role="status" aria-live="polite">Checking schedule…</p>
-<button id="ad-stop" type="button">Stop auto posting</button>
-</fieldset>
-<fieldset><legend>Value deal finder</legend>
-<p>Finds Rolimon’s trade ads where you’d gain value with items you own, and keeps watching new ads.</p>
-<button id="open-deals" type="button">Open value deal finder ↗</button>
-</fieldset>
-<fieldset><legend>Portfolio &amp; risk analyzer</legend>
-<p>Risk score, “should I do anything?” advice and a what-if trade simulator for your inventory or any user ID / username.</p>
-<button id="open-portfolio" type="button">Open portfolio &amp; risk analyzer ↗</button>
-</fieldset>
-<fieldset><legend>Limiteds browser</legend>
-<p>Valued limiteds in a value range, ranked by the model’s odds of a value raise.</p>
-<button id="open-limiteds" type="button">Open limiteds browser ↗</button>
-</fieldset>
-<fieldset><legend>Value forecast</legend>
-<p>Where an item’s Rolimon’s value may be in 1 month to 2 years: a typical value, a likely range and the chances it ends higher or lower.</p>
-<button id="open-forecast" type="button">Open value forecast ↗</button>
-</fieldset>
-<fieldset><legend>Low-trader demand ad finder</legend>
-<p>Scrape recent Rolimon’s trade ads to spot low-trade-count players offering Amazing/High demand items (like 8BRC or SSHF) in your value range.</p>
-<div class="grid-2">
-  <div>
-    <label for="finder-min-value">Min item value</label>
-    <input id="finder-min-value" type="number" min="0" step="1000" value="10000" placeholder="0">
-  </div>
-  <div>
-    <label for="finder-max-value">Max item value</label>
-    <input id="finder-max-value" type="number" min="0" step="1000" value="150000" placeholder="No max">
-  </div>
-</div>
-<div class="grid-2">
-  <div>
-    <label for="finder-max-ads">Max trade ads posted</label>
-    <input id="finder-max-ads" type="number" min="0" step="10" value="150" placeholder="150">
-  </div>
-  <div>
-    <label for="finder-demand">Minimum demand</label>
-    <select id="finder-demand">
-      <option value="4" selected>Amazing only (e.g. 8BRC)</option>
-      <option value="3">High &amp; Amazing (includes SSHF)</option>
-      <option value="2">Normal+</option>
-    </select>
-  </div>
-</div>
-<label for="finder-items">Specific items (optional — blank finds all matching demand)</label>
-<input id="finder-items" type="text" placeholder="e.g. SSHF, 8BRC, 10159600649" autocomplete="off">
-<div class="actions">
-  <button id="finder-scan" type="button">Scan trade ads</button>
-  <button id="finder-auto" type="button">Auto-scan (1m)</button>
-  <button id="finder-clear" type="button">Clear</button>
-</div>
-<p id="finder-status" role="status" aria-live="polite">Loading finder…</p>
-<div id="finder-results" aria-live="polite"></div>
-<small>Shows each poster’s exact Rolimon’s Trade Ads Created count, sorted lowest first. Projected items are excluded.</small>
-</fieldset>
-<fieldset><legend>Mass send trades</legend>
-<p>Sends your offer to people whose recent Rolimon’s ads give what you want for it, and keeps watching for new ads. At most one trade per minute.</p>
-<button id="mass-load" type="button">Load my inventory &amp; values</button>
-<p id="mass-status" role="status" aria-live="polite"></p>
-<p id="mass-account"></p>
-<label for="mass-offer">You give (up to 4)</label>
-<small>Hold Ctrl (Windows) or ⌘ Command (Mac) to pick several. Sorted by value.</small>
-<select id="mass-offer" multiple aria-label="Your items to offer"></select>
-<label for="mass-wanted-1">You get: search by name, acronym or ID</label>
-<small>One item per box; repeat an item to ask for two copies. Leave unused boxes blank.</small>
-<input id="mass-wanted-1" list="mass-items" placeholder="Requested item 1" autocomplete="off">
-<input id="mass-wanted-2" list="mass-items" placeholder="Requested item 2 (optional)" aria-label="Requested item 2" autocomplete="off">
-<input id="mass-wanted-3" list="mass-items" placeholder="Requested item 3 (optional)" aria-label="Requested item 3" autocomplete="off">
-<input id="mass-wanted-4" list="mass-items" placeholder="Requested item 4 (optional)" aria-label="Requested item 4" autocomplete="off">
-<datalist id="mass-items"></datalist>
-<label for="mass-mode">Which ads count as a match?</label>
-<select id="mass-mode">
-  <option value="flexible" selected>Exact ads + ads whose request tags your offer fits</option>
-  <option value="exact">Only ads asking for exactly your items</option>
-</select>
-<div id="mass-tags" class="tags" role="group" aria-label="Request tags to accept">
-  <label><input type="checkbox" value="any" checked> Any</label><label><input type="checkbox" value="upgrade" checked> Upgrade</label>
-  <label><input type="checkbox" value="downgrade" checked> Downgrade</label><label><input type="checkbox" value="adds" checked> Adds</label>
-  <label><input type="checkbox" value="demand" checked> Demand</label><label><input type="checkbox" value="rares" checked> Rares</label>
-  <label><input type="checkbox" value="rap" checked> RAP</label><label><input type="checkbox" value="projecteds" checked> Projecteds</label>
-</div>
-<small>A tag only counts when your offer really fits it (e.g. Upgrade = they get fewer items, Demand = all your items are High/Amazing demand). Robux and Wishlist requests are never matched.</small>
-<div class="grid-2">
-  <div><label for="mass-minutes">Keep watching new ads</label>
-    <select id="mass-minutes"><option value="0">No, current ads only</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select></div>
-  <div><label for="mass-max">Max trades</label><input id="mass-max" type="number" min="1" max="50" step="1" value="20"></div>
-</div>
-<div class="actions"><button id="mass-preview" type="button" disabled>Find matches</button><button id="mass-stop" type="button">Stop</button></div>
-<div id="mass-review" style="white-space:pre-wrap;font-size:12px;margin:12px 0"></div>
-<label><input id="mass-confirm" type="checkbox" style="width:auto"> I checked the items, rules and recipients above.</label>
-<button id="mass-start" type="button" disabled>Start sending</button>
-<small>Zero Robux on both sides; only your selected copies. Blocks sending if what you get is worth less than what you give (Rolimon’s value, RAP if unvalued) or is projected. People who can’t trade or no longer have the items are skipped. Pauses on rate limits, verification or uncertain results. Each person gets the same trade at most once. Stop can’t cancel sent trades; manage those in Roblox Outbound. Mass trading can get an account limited, so use it carefully.</small>
-</fieldset>
-<script src="popup.js"></script><script src="ad-finder-ui.js"></script><script src="mass-trades-ui.js"></script></body></html>
+<small>Open a Roblox trade to see each side’s Rolimon’s value total. Hover an item for about half a second to see its details and value-change odds; click the panel to pin it.</small>
+<script src="popup.js"></script></body></html>

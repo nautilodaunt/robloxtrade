@@ -157,13 +157,4 @@ test('a face that became a Roblox bundle is read from its Rolimon\'s bundle page
   assert.equal(response.ok, true, response.error);
   assert.equal(response.result.details.bestPrice, 110000);
   assert.deepEqual(fetched.slice(3), [bundle, item]);
-  // The value forecast page gets the bundle page's history, cached for 10 minutes.
-  now += 11 * 60 * 1000;
-  bundleDown = false;
-  const before = fetched.length;
-  const { details, series } = await context.getSeries('2409285794');
-  assert.deepEqual([details.bundleId, details.bestPrice, series.value, series.daily.t.length], ['105919952545574', 46000, 50000, 40]);
-  assert.deepEqual(fetched.slice(before), [bundle]);
-  assert.equal((await context.getSeries(2409285794)).series.value, 50000);
-  assert.equal(fetched.length, before + 1);
 });

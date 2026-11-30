@@ -48,7 +48,7 @@ fs.writeFileSync(logPath, '');
 const log = msg => fs.appendFileSync(logPath, `${new Date().toISOString()} ${msg}\n`);
 const day = t => new Date(t * 1000).toISOString().slice(0, 10);
 
-// Seeded boosting, shared with the forecast trainer (tools/gbm.cjs).
+// Seeded boosting (tools/gbm.cjs).
 const { makeEdges, binAll, boost, predictRows } = createGBM({
   features: F, bins: BINS, depth: DEPTH, lr: LR, lambda: LAMBDA, minHess: MIN_HESS,
   rowSub: ROW_SUB, colSub: COL_SUB, maxRounds: MAX_ROUNDS, patience: PATIENCE, seed: 12345

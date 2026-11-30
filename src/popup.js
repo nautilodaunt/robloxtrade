@@ -5,8 +5,7 @@ document.getElementById('version').textContent = chrome.runtime.getManifest().ve
 const requiredOrigins = [
   'https://api.rolimons.com/*',
   'https://www.rolimons.com/*',
-  'https://trades.roblox.com/*',
-  'https://users.roblox.com/*'
+  'https://trades.roblox.com/*'
 ];
 async function check(force = false) {
   api.textContent = "Checking Rolimon's API…";
@@ -16,7 +15,7 @@ async function check(force = false) {
   document.getElementById('grant').hidden = granted;
   const accessStatus = document.getElementById('access-status');
   accessStatus.hidden = granted;
-  accessStatus.textContent = granted ? '' : 'Website access is missing. Click “Allow Rolimon’s and Roblox access” to enable item history and player profiles, then refresh your Roblox tab.';
+  accessStatus.textContent = granted ? '' : 'Website access is missing. Click “Allow Rolimon’s and Roblox access” to enable trade totals and item details on hover, then refresh your Roblox tab.';
   await Promise.all([
     (async () => {
       try {
@@ -50,20 +49,3 @@ document.getElementById('grant').addEventListener('click', async () => {
     await check();
   } catch (error) { details.textContent = error.message; }
 });
-
-const adStatus = document.getElementById('ad-status');
-async function updateAds(type = 'GET_AD_STATUS') {
-  try {
-    const result = await chrome.runtime.sendMessage({ type });
-    if (!result?.ok) throw new Error(result?.error || 'Reload the extension.');
-    const state = result.state;
-    adStatus.textContent = `${state.enabled ? 'Running' : 'Stopped'} — ${state.status || 'Choose your items on Rolimon’s to begin.'}`;
-    if (state.enabled && state.nextAt) adStatus.textContent += `\nNext attempt: ${new Date(state.nextAt).toLocaleString()}`;
-  } catch (error) { adStatus.textContent = error.message; }
-}
-document.getElementById('ad-stop').addEventListener('click', () => updateAds('STOP_ADS'));
-document.getElementById('open-deals').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('src/deals.html') }));
-document.getElementById('open-portfolio').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('src/portfolio.html') }));
-document.getElementById('open-limiteds').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('src/limiteds.html') }));
-document.getElementById('open-forecast').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('src/forecast.html') }));
-updateAds();

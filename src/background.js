@@ -73,24 +73,6 @@ function getInsight(id) {
   return promise;
 }
 
-// Three years of an item's Rolimon's history (the full value change log is
-// always included) for the value forecast page, which runs the forecast
-// itself. Cached 10 minutes; failures are not cached.
-const seriesCache = new Map();
-function getSeries(id) {
-  id = String(id);
-  const hit = seriesCache.get(id);
-  if (hit && Date.now() < hit.expires) return hit.promise;
-  const promise = loadItemPage(id).then(({ html, result }) => ({
-    details: result.details,
-    series: ItemInsights.normalizePage(html, Date.now() / 1000 - 3 * 365 * 86400)
-  }));
-  seriesCache.set(id, { promise, expires: Date.now() + 10 * 60 * 1000 });
-  promise.catch(() => { if (seriesCache.get(id)?.promise === promise) seriesCache.delete(id); });
-  if (seriesCache.size > 10) seriesCache.delete(seriesCache.keys().next().value);
-  return promise;
-}
-
 async function getValues(force = false) {
   if (chrome.permissions && !await chrome.permissions.contains({ origins: ['https://api.rolimons.com/*'] })) {
     throw new Error("Chrome has not granted Rolimon's API access. Click the extension icon, then Allow Rolimon's access.");
@@ -159,10 +141,3 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   );
   return true;
 });
-
-importScripts("trade-ads.js");
-importScripts("mass-trades.js");
-importScripts("ad-finder.js");
-importScripts("deal-finder.js");
-importScripts("portfolio-risk.js");
-importScripts("portfolio-worker.js");

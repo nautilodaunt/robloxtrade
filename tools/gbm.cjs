@@ -1,5 +1,5 @@
-/* Gradient boosted trees shared by the trainers (tools/train-value-model.cjs
-   and tools/train-value-forecast.cjs): quantile binning, binary logistic
+/* Gradient boosted trees for the value model trainer
+   (tools/train-value-model.cjs): quantile binning, binary logistic
    Newton boosting with a learned side for missing values, metrics, and the
    compact tree export the extension scores with ValueModel.scoreTrees.
    Seeded, so the same data, settings and call order give the same trees. */

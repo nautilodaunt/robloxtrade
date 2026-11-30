@@ -4,16 +4,13 @@
   "version": "0.8.0",
   "minimum_chrome_version": "110",
   "incognito": "not_allowed",
-  "description": "Display trade values and value-change odds, browse limiteds by raise odds, analyze portfolio risk, find value-gain trade ads, schedule trade ads, and mass send reviewed trades.",
+  "description": "Show Rolimon's value totals in Roblox trades, and item details with value-change odds when you hover an item.",
   "permissions": [
-    "storage",
-    "alarms",
-    "scripting"
+    "storage"
   ],
   "host_permissions": [
     "https://api.rolimons.com/*",
     "https://trades.roblox.com/*",
-    "https://users.roblox.com/*",
     "https://www.rolimons.com/*"
   ],
   "background": {
@@ -32,15 +29,6 @@
       ],
       "css": [
         "src/content.css"
-      ],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": [
-        "https://www.rolimons.com/*"
-      ],
-      "js": [
-        "src/rolimons-ads-ui.js"
       ],
       "run_at": "document_idle"
     }
