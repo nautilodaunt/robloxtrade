@@ -1,4 +1,11 @@
+## HOW TO SETUP please follow these steps
 
+1. download all files.
+2. visit chrome://extensions/
+3. enable developer mode on chrome
+4. press load unpacked
+5. press the folder that you downloaded. you might need to unzip.
+   
 ## Project goal
 
 Build a Chrome extension that helps users evaluate Roblox limited-item trades by displaying item information and an estimated price trend alongside the trade window.
