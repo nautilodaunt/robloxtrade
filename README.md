@@ -4,7 +4,10 @@
 2. visit chrome://extensions/
 3. enable developer mode on chrome
 4. press load unpacked
-5. press the folder that you downloaded. you might need to unzip.
+5. press the folder that you downloaded. make sure its unzipped.
+6. visit https://www.roblox.com/trades?tab=Inbound -> must be logged in to trade items.
+7. send any trade to someone and you can see how it works.
+   
    
 ## Project goal
 
